@@ -80,8 +80,16 @@ def build():
     recipes_query = conn.execute('SELECT name, uid, data FROM recipes').fetchall()
     conn.close()
     
-    # Transform data for templates
-    recipes = [transform_recipe(row) for row in recipes_query]
+    # Transform data for templates, excluding trashed recipes
+    recipes = []
+    for row in recipes_query:
+        try:
+            data = json.loads(row['data'])
+        except (ValueError, TypeError):
+            data = {}
+        if data.get('in_trash'):
+            continue
+        recipes.append(transform_recipe(row))
 
     # 5. Render Index
     template_index = env.get_template('index.html')
