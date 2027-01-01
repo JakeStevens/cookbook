@@ -4,10 +4,12 @@ A minimalist static site generator for creating a searchable cookbook website fr
 
 ## Features
 
-- **Static Generation**: Converts your SQLite recipe database into a collection of fast, lightweight HTML files.
-- **Client-Side Search**: A functional search bar that filters recipes instantly using a JSON index.
+- **Static Generation**: Converts your SQLite recipe database into fast, lightweight HTML files.
+- **Client-Side Search**: A functional search bar that filters recipes instantly using a JSON index (`search.json`).
+- **Agent-Friendly Static Endpoints**: Generates a lightweight catalog (`recipes.json`), full per-recipe JSON (`recipe/<id>.json`), and an agent discovery guide (`llms.txt`).
+- **Read-Only REST API & MCP Server**: Serves an FTS5-backed FastAPI REST API (`/api/`) and Streamable HTTP MCP server (`/mcp`) over a normalized SQLite index (`data/cookbook_index.db`).
 - **Minimalist Design**: Clean, responsive CSS with zero heavy frameworks.
-- **Integration**: Designed to work seamlessly with the `paprika-downloader` project.
+- **Integration**: Designed to work seamlessly with the `paprika-downloader` project (including synced Paprika categories).
 
 ## Prerequisites
 
